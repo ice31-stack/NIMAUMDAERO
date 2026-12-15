@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>북구3 · 기다릴까, 걸을까?</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:auto;width:min(970px,92%);background:#f4f7fc;color:#142747;font:16px/1.5 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+header,.line,button,.brand,.box,label,.clock{display:flex;align-items:center;gap:8px}
+header,.line{justify-content:space-between}
+header{margin:clamp(24px,8vh,96px) 0 22px}
+.brand{font-size:23px;font-weight:850;letter-spacing:-1px}
+.mark{background:#255efa;color:white;padding:7px;border-radius:12px;display:flex}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.mark svg.i{width:25px;height:25px}
+.clock{color:#516581;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:1fr 1fr;border-radius:30px;background:white;overflow:hidden;box-shadow:0 14px 50px #2544680e,0 2px 6px #25446808}
+aside{position:relative;isolation:isolate;background:linear-gradient(#e4f2ff,#bfdefe);padding:46px 40px 260px}
+aside>svg{position:absolute;bottom:0;left:0;width:100%;z-index:-1}
+h1,h2,p{margin:0}
+h1{font-size:clamp(39px,4.4vw,52px);line-height:1.21;letter-spacing:-.068em;font-weight:850}
+em{color:#225aec;font-style:normal}
+p{color:#566987;margin-top:9px;font-size:15px}
+aside p{color:#425e83;font-weight:500;margin-top:16px}
+section{padding:40px;align-self:center}
+h2{font-size:25px;letter-spacing:-.055em}
+label{margin:22px 0 8px;font-weight:700;font-size:15px}
+label svg{color:#2863ef}
+.box{border:1.5px solid #d6deeb;border-radius:13px;padding:0 17px;color:#566782;height:55px}
+.box:focus-within{border-color:#265efa;box-shadow:0 0 0 3px #ebf2ff}
+input,button{font:inherit;color:inherit;letter-spacing:inherit}
+input{min-width:0;width:100%;border:none;outline:none;background:none;color:#142747;font-size:20px;font-weight:700}
+input::placeholder{color:#8797ac;font-size:16px;font-weight:400}
+button{border:1px solid #d9e1ed;background:white;justify-content:center;border-radius:12px;cursor:pointer;font-weight:700;padding:10px}
+button:hover,.active{background:#eef5ff;color:#2156ec;border-color:#709dff}
+button:disabled{opacity:.6}
+.primary{margin-top:24px;width:100%;background:#255efa;color:white;height:56px;border:0;font-size:17px}
+.primary:hover{background:#1446d5;color:white}
+small,footer{display:block;font-size:13px;color:#5a6e8a;margin-top:14px}
+footer{text-align:center;margin:20px 0}
+#edit,#cancel{font-size:14px;padding:8px 12px}
+#guide{font-weight:750;color:#2658bc}
+#deadline{font-size:68px;line-height:1.15;display:block;letter-spacing:-.055em}
+#status{font-size:22px;display:block;margin-top:9px;color:#132f59}
+#quick{display:flex;gap:9px;margin:12px 0 24px}
+#quick button{flex:1}
+#daily .box{margin-top:19px}
+#feedback{border-top:1px solid #e7ecf4;padding-top:22px;min-height:209px}
+#summary{font-size:23px;color:#2057e9;font-weight:800}
+#details p{margin:0 0 20px;font-size:14px}
+#details .line{font-size:14px;margin-top:16px}
+.line strong{font-size:18px}
+.track{background:#ebf0f7;height:9px;border-radius:10px;margin-top:6px}
+.track div{height:100%;border-radius:inherit;background:#2862ff}
+#walkBar{background:#50627c}
+#error,#invalid{color:#a6381f}.line span{overflow-wrap:anywhere}.line strong{flex-shrink:0}
+@media(max-width:760px){
+body{width:min(94%,490px)}header{margin:16px 4px}
+main{display:block;border-radius:22px}aside{padding:24px;min-height:180px}
+aside>svg{width:62%;left:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 14%)}
+h1{font-size:clamp(26px,7.8vw,36px)}aside p{font-size:13px;max-width:39%;margin-top:8px}
+#deadline{font-size:43px}#guide{font-size:14px}
+#guide:not([hidden])+svg{width:46%}#status{font-size:16px;max-width:70%}#guide p{max-width:56%;font-size:12px}
+section{padding:22px}h2{font-size:21px}label{margin-top:15px}.box{height:49px}
+.primary{margin-top:18px;height:51px}#quick{margin-bottom:16px}#feedback{padding-top:15px;min-height:180px}footer{margin:12px 0}
+}
+@media(max-width:365px){section,aside{padding:16px}#edit{padding:7px}.clock{font-size:13px}.brand{font-size:19px}#details .line{font-size:13px}}
+</style>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="busIcon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="18" rx="4"/><path d="M4 6h16M4 13h16M7 16h1m8 0h1M7 20v2m10-2v2"/></symbol>
+<symbol id="timeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="walkIcon" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-2 4 5 4 1M12 8l-2 7 5 3 1 4m-6-7-2 5-4 2"/></symbol>
+</svg>
+<header><div class="brand"><span class="mark"><svg class="i"><use href="#busIcon"/></svg></span>북구3</div>
+<div class="clock"><svg class="i"><use href="#timeIcon"/></svg>현재 <span id="now"></span></div>
+<button id="edit" hidden>등교 설정</button></header>
+<main>
+<aside>
+<div id="intro"><h1>기다릴까,<br><em>걸을까?</em></h1><p>정류장에서 교실까지,<br>더 빠른 길을 찾아보세요.</p></div>
+<div id="guide" hidden aria-live="polite">도보 출발 기준<em id="deadline"></em><b id="status"></b><p id="goal"></p></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 305">
+<defs>
+ <g id="tree"><rect x="-3" y="-55" width="6" height="55" fill="#587575"/><path d="M0-109C-23-109-39-22 0-22S23-109 0-109" fill="currentColor"/><path d="M0-72V-9m-10-49 10 11 10-14" stroke="#358677" stroke-width="3" fill="none"/></g>
+ <g id="wheel"><circle r="25" fill="#172e52"/><circle r="13" fill="#9db8da"/><circle r="7" fill="#455f85"/></g>
+ <pattern id="windows" width="24" height="29" patternUnits="userSpaceOnUse"><path fill="#89b5de" d="M2 2h14v18H2z"/></pattern>
+</defs>
+<circle cx="419" cy="65" r="42" fill="#ffcf59"/>
+<path fill="white" d="M-12 80q0-18 26-18c12-44 70-39 77 0q35-6 35 18ZM284 48q0-14 17-14c8-30 50-27 54 1q24-4 24 13ZM457 96q0-16 21-16c12-36 60-31 61 1q20 0 22 15Z"/>
+<path d="M0 151Q96 64 201 147Q286 64 376 151Q472 96 540 113V260H0" fill="#a9d6f8"/>
+<path fill="#85cdb4" d="M0 145Q101 123 221 212Q388 134 540 161V260H0"/>
+<path fill="#fff3d7" d="M310 133H540V218H310z"/><path fill="url(#windows)" d="M319 142H540V214H319z"/>
+<path stroke="#617da2" stroke-width="8" d="M302 133H540"/>
+<path fill="#ffda96" d="M391 215V121l36-27 36 27v94"/><path d="M385 123l42-32 42 32" stroke="#526e98" stroke-width="9" fill="none"/>
+<circle cx="427" cy="134" r="15" fill="white" stroke="#708cae" stroke-width="3"/><path d="M427 124v10l7 4" stroke="#47658c" stroke-width="3" fill="none"/><path d="M407 213v-47h40v47" fill="#688fb7"/>
+<use href="#tree" x="16" y="217" color="#39b493"/><use href="#tree" x="495" y="222" color="#5dc99b"/><use href="#tree" x="531" y="233" color="#27ae89"/>
+<path d="M0 210Q30 184 72 203T187 207T314 205T405 212T540 202V237H0" fill="#50ba8a"/>
+<path fill="#d4e4f1" d="M0 222H540v83H0z"/><path fill="#92afd0" d="M0 233H540v72H0z"/><path d="M0 282H540" stroke="white" stroke-width="5" stroke-dasharray="51 31"/>
+<ellipse cx="223" cy="247" rx="163" ry="11" fill="#536e9b" opacity=".5"/>
+<rect x="59" y="94" width="298" height="141" rx="21" fill="#2663f4"/>
+<rect x="90" y="85" width="115" height="9" rx="4" fill="#759adc"/>
+<rect x="60" y="105" width="297" height="77" rx="13" fill="#152f58"/>
+<path fill="#b8e2ff" d="M70 116h38v52H70zM115 116h38v52h-38zM160 116h38v52h-38zM205 116h39v52h-39zM257 132h93v41h-93z"/>
+<path fill="white" opacity=".45" d="M129 116h14l-23 52h-5v-20zM190 116h8v14l-17 38h-14zM304 132h18l-21 41h-18z"/>
+<path d="M59 191H249v17H59z" fill="white"/><path d="M249 182H357v40H249z" fill="#174dde"/>
+<path d="M256 225H356M65 225H243" stroke="#163d99" stroke-width="12" stroke-linecap="round"/>
+<rect x="281" y="213" width="42" height="15" rx="3" fill="#ffcd53"/><path d="M257 196h18m55 0h18" stroke="#fff8ce" stroke-width="10" stroke-linecap="round"/>
+<text x="303" y="126" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle" fill="#ffde66">북구3</text>
+<use href="#wheel" x="106" y="226"/><use href="#wheel" x="216" y="226"/>
+<path d="M351 132h18v20" fill="none" stroke="#24395d" stroke-width="6"/><rect x="362" y="143" width="14" height="25" rx="5" fill="#24395d"/>
+<path d="M423 228V163" stroke="#254368" stroke-width="7"/><circle cx="423" cy="162" r="24" fill="#2962ed" stroke="white" stroke-width="4"/>
+<rect x="412" y="149" width="22" height="24" rx="5" fill="white"/><path d="M415 154h16v9h-16zM415 166h4v4h-4zM427 166h4v4h-4z" fill="#2962ed"/>
+</svg>
+
+</aside>
+<section id="setup">
+<form id="settings">
+<div class="line"><h2>교실까지 얼마나 걸려요?</h2><button type="button" id="cancel" hidden>취소</button></div>
+<p>정류장에서 출발하는 기준으로 입력해 주세요.</p>
+<label for="walk"><svg class="i"><use href="#walkIcon"/></svg>걸어서 교실까지</label>
+<div class="box"><input id="walk" inputmode="numeric" value="25" required>분</div>
+<label for="bus"><svg class="i"><use href="#busIcon"/></svg>버스에 탄 뒤 교실까지</label>
+<div class="box"><input id="bus" inputmode="numeric" value="10" required>분</div>
+<label for="target"><svg class="i"><use href="#timeIcon"/></svg>등교 목표 시각</label>
+<div class="box"><input type="time" id="target" value="08:35" required></div>
+<small>도보 출발 시각에는 여유 5분을 반영해요.</small>
+<p id="error" role="alert"></p>
+<button class="primary" id="save">저장하고 시작하기 →</button>
+</form>
+</section>
+<section id="daily" hidden>
+<h2><label for="wait" style="font:inherit;margin:0">북구3이 몇 분 뒤에 오나요?</label></h2>
+<div class="box"><input id="wait" inputmode="numeric" placeholder="남은 시간 입력" autocomplete="off">분</div>
+<div id="quick"><button>10분</button><button>15분</button><button>18분</button></div>
+<div id="feedback" aria-live="polite">
+<p id="hint">대기 시간을 입력하면 버스와 도보로 걸리는 시간을 바로 비교해 드려요.</p>
+<p id="invalid" hidden>0 이상의 정수로 입력해 주세요.</p>
+<div id="details" hidden><div id="summary"></div><p>버스가 예정대로 오면</p>
+<div class="line"><span id="breakdown"></span><strong id="busTotal"></strong></div><div class="track"><div id="busBar"></div></div>
+<div class="line">도보 · 지금 출발<strong id="walkTotal"></strong></div><div class="track"><div id="walkBar"></div></div>
+</div></div>
+</section>
+</main>
+<footer id="note"></footer>
+<script>
+'use strict';
+const SUPABASE_URL = '';
+const PUBLISHABLE_KEY = '';
+const cloud = !!(SUPABASE_URL || PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const cache = 'bukgu3.settings.v1';
+let route;
+function valid(v,min=1){
+  return /^\d+$/.test(v) && +v>=min && +v<=2147483647;
+}
+function compare(walk,bus,wait){
+  const total=bus+wait, diff=walk-total;
+  return {total, summary:diff===0?'소요 시간 같음':(diff>0?'버스가 ':'도보가 ')+Math.abs(diff)+'분 빨라요'};
+}
+function format(m){
+  const t=((m%1440)+1440)%1440;
+  return [Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function departure({walk,target},now){
+  const [h,m]=target.split(':').map(Number);
+  const limit=h*60+m-walk-5, spare=limit+5-now;
+  const days=-Math.floor(limit/1440);
+  return {deadline:(days?days===1?'전날 ':days+'일 전 ':'')+format(limit),
+    status:spare>5?'출발까지 '+(spare-5)+'분 남았어요':spare===5?'지금 출발':
+      spare>=0?'지금 출발 · 여유 '+spare+'분'+(spare?'':' (정시 도착)'):'도보로 '+(-spare)+'분 지각 예상'};
+}
+function tick(){
+  const kst=new Date(Date.now()+9*3600000);
+  const now=kst.getUTCHours()*60+kst.getUTCMinutes();
+  $('now').textContent=format(now);
+  if(!route)return;
+  const {deadline,status}=departure(route,now);
+  if($('status').textContent!==status)$('status').textContent=status;
+  $('deadline').textContent=deadline;
+  $('goal').textContent='등교 목표 '+route.target+' · 여유 5분';
+}
+function render(){
+  const v=$('wait').value;
+  const ok=valid(v,0);
+  $('hint').hidden=v!=='';
+  $('invalid').hidden=ok||!v;
+  $('details').hidden=!ok;
+  for(const b of $('quick').children){
+    const selected=ok&&+v===parseInt(b.textContent);
+    b.classList.toggle('active',selected);
+    b.setAttribute('aria-pressed',selected);
+  }
+  if(!ok)return;
+  const {bus,walk}=route;
+  const {total,summary}=compare(walk,bus,+v);
+  $('summary').textContent=summary;
+  $('breakdown').textContent='버스 · 대기 '+(+v)+'분 + 이동 '+bus+'분';
+  $('busTotal').textContent=total+'분';
+  $('walkTotal').textContent=walk+'분';
+  $('busBar').style.width=100*total/Math.max(total,walk)+'%';
+  $('walkBar').style.width=100*walk/Math.max(total,walk)+'%';
+}
+function show(editing){
+  for(const id of ['intro','setup'])$(id).hidden=!editing;
+  for(const id of ['guide','daily','edit'])$(id).hidden=editing;
+  $('cancel').hidden=!route;
+  $('error').textContent='';
+  $('save').textContent=route?'변경사항 저장':'저장하고 시작하기 →';
+  if(editing&&route)for(const id of ['walk','bus','target'])$(id).value=route[id];
+  if(!editing){tick();render()}
+}
+async function rpc(data){
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SUPABASE_URL)||!PUBLISHABLE_KEY.startsWith('sb_publishable_'))throw Error();
+  const name='bukgu3.token.'+SUPABASE_URL;
+  let token=localStorage.getItem(name);
+  if(!token){
+    token=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem(name,token);
+  }
+  const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/commute_'+(data?'save':'load'),{
+    method:'POST',headers:{apikey:PUBLISHABLE_KEY,'Content-Type':'application/json'},
+    body:JSON.stringify({p_token:token,...data}),signal:AbortSignal.timeout(9000)
+  });
+  if(!res.ok)throw Error();
+  const body=await res.text();
+  return body?JSON.parse(body):null;
+}
+$('settings').onsubmit=async e=>{
+  e.preventDefault();
+  const walk=$('walk').value,bus=$('bus').value,target=$('target').value;
+  if(!valid(walk)||!valid(bus)){
+    $('error').textContent='이동 시간은 1분 이상의 정수로 입력해 주세요.';
+    return;
+  }
+  const data={walk:+walk,bus:+bus,target};
+  $('settings').inert=true;
+  $('save').textContent='저장 중…';
+  try{
+    if(cloud&&await rpc(data)!==true)throw Error();
+    localStorage.setItem(cache,JSON.stringify(data));
+    route=data;
+    show(false);
+  }catch{
+    $('error').textContent='저장하지 못했어요. 연결과 브라우저 저장 권한을 확인하고 다시 시도해 주세요.';
+    $('save').textContent='다시 저장하기';
+  }finally{$('settings').inert=false}
+};
+$('edit').onclick=()=>show(true);
+$('cancel').onclick=()=>show(false);
+$('wait').oninput=render;
+for(const b of $('quick').children)b.onclick=()=>{$('wait').value=parseInt(b.textContent);render()};
+async function start(){
+  $('wait').value='';
+  $('note').textContent=cloud?'이 브라우저에서만 내 등교 설정을 불러올 수 있어요.':'등교 설정은 이 브라우저에만 저장돼요.';
+  try{
+    route=JSON.parse(localStorage.getItem(cache));
+    if(cloud){
+      $('settings').inert=true;
+      $('save').textContent='설정 확인 중…';
+      const saved=await rpc();
+      if(saved){route=saved;localStorage.setItem(cache,JSON.stringify(saved))}
+      else if(route)await rpc(route);
+    }
+  }catch{
+    $('note').textContent='저장소 연결을 확인해 주세요. 현재 이 브라우저에 남은 설정만 사용해요.';
+  }finally{$('settings').inert=false}
+  show(!route);
+}
+tick();
+function schedule(){setTimeout(()=>{tick();schedule()},60000-Date.now()%60000+20)}
+schedule();
+document.addEventListener('visibilitychange',tick);
+window.addEventListener('pageshow',tick);
+start();
+
+</script>
+</html>
